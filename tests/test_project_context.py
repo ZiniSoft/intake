@@ -1,7 +1,8 @@
 """The project context pack (FR-CTX-01..03, ADR-0063): split into eight sections, scored by the fixed rule, read
 from the repository by the repo-reader (stubbed here), pasted for projects without one, approved by the CTO."""
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
+from unittest.mock import Mock
 
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -49,6 +50,10 @@ def test_the_intake_repo_pack_is_full_and_a_thin_pack_is_missing() -> None:
 
 
 def test_pasting_reading_and_approving_a_pack(monkeypatch) -> None:
+    # Keep the sample context within the freshness window on every CI run.
+    clock = Mock(wraps=datetime)
+    clock.now.return_value = datetime(2026, 10, 20, tzinfo=timezone.utc)
+    monkeypatch.setattr(ctx, "datetime", clock)
     _clear("orbit")
     try:
         empty = cto.get("/api/v1/projects/orbit/context")
