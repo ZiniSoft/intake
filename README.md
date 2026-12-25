@@ -44,6 +44,18 @@ Readiness: `/api/v1/health/ready`. OpenAPI UI: `/docs`.
 ## AI provider
 Set `AI_PROVIDER_PRIMARY=openrouter` and `OPENROUTER_API_KEY` for the simplest setup. An adapter for UModelVerse is also included; choose any OpenAI-compatible provider the same way. AI only proposes; a human decides.
 
+## Optional fastsh setup for Codex on Windows
+
+To use fastsh for code searches in Intake, install Codex and clone the repository. On Windows 10 or 11 (x64 or ARM64), run this command in PowerShell from the repository root with internet access.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-fastsh.ps1
+```
+
+The [installer](scripts/install-fastsh.ps1) checks the SHA-256 hash of fastsh v1.4.3 and registers the MCP tools `run` and `run_batch` in `.codex/config.toml` for this checkout. It preserves other MCP servers. Keep the generated config local because it contains machine-specific paths. You can rerun the command to reuse the verified binary.
+
+Open the Intake project in Codex, trust it if prompted, and start a new chat. Try asking Codex to use `fastsh.run_batch` to count files containing `openapi_extra` in `app/api/routes` and `def test_` in `tests`.
+
 ## Develop
 ```bash
 python -m pytest -q          # backend tests on SQLite

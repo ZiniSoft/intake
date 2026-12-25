@@ -31,6 +31,18 @@ Muốn tự làm: chép `.env.example` thành `.env`, điền secret, chạy `do
 ## AI provider
 Đặt `AI_PROVIDER_PRIMARY=openrouter` và `OPENROUTER_API_KEY` là cách đơn giản nhất. Repo cũng có adapter UModelVerse; nhà cung cấp tương thích OpenAI nào cũng cấu hình tương tự. AI chỉ đề xuất, người quyết định.
 
+## Cài fastsh cho Codex trên Windows (tùy chọn)
+
+Để dùng fastsh tìm kiếm mã nguồn Intake, hãy cài Codex và clone repo. Trên Windows 10 hoặc 11 (x64 hoặc ARM64) có kết nối Internet, mở PowerShell tại thư mục gốc của repo và chạy lệnh sau.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-fastsh.ps1
+```
+
+[Script cài đặt](scripts/install-fastsh.ps1) kiểm tra SHA-256 của fastsh v1.4.3 và đăng ký hai công cụ MCP `run` và `run_batch` trong `.codex/config.toml` của bản clone này. Script giữ nguyên các máy chủ MCP khác. Chỉ lưu cấu hình trên máy vì tệp chứa đường dẫn riêng của máy đó. Bạn có thể chạy lại lệnh để dùng tệp thực thi đã xác minh.
+
+Mở dự án Intake trong Codex, xác nhận tin cậy nếu được hỏi rồi bắt đầu chat mới. Hãy thử yêu cầu Codex dùng `fastsh.run_batch` để đếm số tệp chứa `openapi_extra` trong `app/api/routes` và số tệp chứa `def test_` trong `tests`.
+
 ## Phát triển
 ```bash
 python -m pytest -q
